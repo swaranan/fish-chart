@@ -51,12 +51,14 @@ input[type=search]{width:100%;padding:12px 14px;border:1px solid var(--line);bor
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .profile{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
 .profile h2{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:800}
-.pic{position:relative;height:clamp(160px,42vw,240px);margin:-6px -6px 16px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),color-mix(in srgb,var(--accent) 24%,var(--surface)))}
+.pic{position:relative;height:clamp(200px,48vw,320px);margin:-6px -6px 16px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),color-mix(in srgb,var(--accent) 24%,var(--surface)))}
 .pic svg{display:block;width:100%;height:100%}
 .pic svg{transition:opacity .3s}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .4s;z-index:1}
+.pic::before{content:"";position:absolute;inset:-20px;background:var(--photo) center/cover no-repeat;filter:blur(18px) brightness(.7);opacity:0;transition:opacity .4s}
+.pic.photo::before{opacity:1}
 .pic.photo img{opacity:1}.pic.photo svg{opacity:0}.pic.photo::after{content:none}
-.pic .credit{position:absolute;right:8px;bottom:8px;font-size:11.5px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px;text-decoration:none;opacity:0;transition:opacity .4s}.pic.photo .credit{opacity:1}
+.pic .credit{z-index:2;position:absolute;right:8px;bottom:8px;font-size:11.5px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px;text-decoration:none;opacity:0;transition:opacity .4s}.pic.photo .credit{opacity:1}
 .lvl{display:inline-block;padding:0 8px;border-radius:999px;font-weight:700}.lvl-easy{background:var(--good-bg);color:var(--good)}.lvl-moderate{background:var(--warn-bg);color:var(--warn)}.lvl-hard{background:var(--bad-bg);color:var(--bad)}
 .pic::after{content:"Illustration \00b7  colours vary by variety";position:absolute;right:12px;bottom:8px;font-size:11.5px;color:var(--muted)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0 6px}
@@ -478,7 +480,7 @@ async function loadPhoto(i){
   const pic=document.querySelector(".pic");if(!pic)return;
   const img=new Image();img.alt="Photo of "+name;img.decoding="async";
   let tried=false;
-  img.onload=()=>{if(sel!==i||!pic.isConnected)return;pic.appendChild(img);pic.insertAdjacentHTML("beforeend",`<a class="credit" href="${p.page}" target="_blank" rel="noopener">Photo: Wikipedia</a>`);requestAnimationFrame(()=>pic.classList.add("photo"))};
+  img.onload=()=>{if(sel!==i||!pic.isConnected)return;pic.style.setProperty("--photo",`url("${img.src}")`);pic.appendChild(img);pic.insertAdjacentHTML("beforeend",`<a class="credit" href="${p.page}" target="_blank" rel="noopener">Photo: Wikipedia</a>`);requestAnimationFrame(()=>pic.classList.add("photo"))};
   img.onerror=()=>{if(!tried){tried=true;img.src=p.src}};
   img.src=p.src.replace(/\/\d+px-/,"/500px-");
 }
