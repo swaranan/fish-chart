@@ -500,7 +500,7 @@ function drawChips(){
     list.forEach(([f,i])=>{
       const b=document.createElement("button");
       b.className="chip";b.textContent=f.name;b.setAttribute("aria-pressed",i===sel);
-      b.onclick=()=>{sel=i;drawChips();drawProfile();document.getElementById("profile").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})};
+      b.onclick=()=>{sel=i;drawChips();drawProfile()};
       row.appendChild(b);
     });
     wrap.appendChild(row);chips.appendChild(wrap);
