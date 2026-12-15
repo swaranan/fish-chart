@@ -44,10 +44,16 @@ button:focus-visible,input:focus-visible,td:focus-visible{outline:3px solid var(
 .dot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-weight:700;font-size:13px}
 .g{background:var(--good-bg);color:var(--good)} .w{background:var(--warn-bg);color:var(--warn)} .b{background:var(--bad-bg);color:var(--bad)}
 input[type=search]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;margin-bottom:12px}
-.chips{display:grid;gap:16px;max-height:46vh;overflow:auto;padding-right:4px}
+.chips{display:grid;gap:14px;max-height:38vh;overflow:auto;padding-right:4px}
+.catbar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:6px;scrollbar-width:thin}
+.catbar[hidden]{display:none}
+.cattab{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:7px 12px;border-radius:10px;font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer;white-space:nowrap}
+.cattab span{font-weight:400;opacity:.75;margin-left:6px}
+.cattab[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.cattab[aria-pressed="true"] span{opacity:.9}
 .cat h3{font-size:1rem;font-weight:800;margin-bottom:8px;color:var(--muted)}
 .chiprow{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 13px;border-radius:999px;font:400 15px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:999px;font:400 14.5px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .profile{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
 .profile h2{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:800}
@@ -112,7 +118,8 @@ footer{margin-top:32px;font-size:13.5px;color:var(--muted);max-width:70ch}
 </div>
 
 <section id="finder">
-  <input type="search" id="q" placeholder="Search 57 fish, shrimp and snails" aria-label="Search fish">
+  <input type="search" id="q" placeholder="Search 116 fish, shrimp and snails" aria-label="Search fish">
+  <div class="catbar" id="catbar" role="toolbar" aria-label="Fish groups"></div>
   <div class="chips" id="chips"></div>
   <div id="profile"></div>
 </section>
@@ -181,13 +188,72 @@ const F=[
  ["Bala shark",6,30,22,28,0,"n",5,0,0,"5+","Grows huge and eats small fish; needs a very big tank."],
  ["Boesemani rainbowfish",7,10,25,28,0,"h",0,0,0,"6+","Colourful, active schooler that prefers harder water."],
  ["Pea puffer",7,2.5,24,28,1,"n",2.6,2,0,"Species tank","Nips fins and hunts snails and shrimp. Best kept alone.",{snail:1,puffer:1}],
- ["Fancy goldfish",8,18,18,23,0,"n",4,0,1,"2+","Coldwater fish with a heavy bioload. Best with other goldfish."],
+ ["Fancy goldfish",8,18,18,23,0,"n",4,0,1,"2+","Coldwater fish with a heavy bioload. Best with other goldfish.",{gf:1}],
  ["White cloud minnow",8,4,16,22,0,"n",0,0,0,"6+","Coolwater fish that can live unheated."],
  ["Cherry shrimp",9,2.5,18,28,0,"n",0,0,0,"10+","Easy prey for many fish; needs moss or plants to hide in.",{inv:1}],
  ["Amano shrimp",9,5,18,28,0,"n",0,0,0,"6+","Bigger and tougher than cherry shrimp; excellent algae eater.",{inv:1}],
  ["Nerite snail",9,2.5,22,28,0,"n",0,0,0,"1+","Algae-eating snail that won't breed in fresh water.",{inv:1,snailInv:1}],
- ["Mystery snail",9,5,20,28,0,"h",0,0,0,"1+","Also called the mystic or apple snail. Large, peaceful scavenger; harder water keeps its shell strong.",{inv:1,snailInv:1}]
-].map(a=>({name:a[0],cat:a[1],size:a[2],tmin:a[3],tmax:a[4],temp:a[5],water:a[6],eats:a[7],nip:a[8],longFin:a[9],group:a[10],note:a[11],fl:a[12]||{}}));
+ ["Mystery snail",9,5,20,28,0,"h",0,0,0,"1+","Also called the mystic or apple snail. Large, peaceful scavenger; harder water keeps its shell strong.",{inv:1,snailInv:1}],
+ ["Lemon tetra",0,5,22,28,0,"n",0,0,0,"6+","Pale yellow schooler with red eyes; brightest in planted tanks."],
+ ["Bleeding heart tetra",0,6,22,28,0,"s",0,1,0,"6+","Pink tetra with a red 'heart' spot; may nip long fins."],
+ ["X-ray tetra",0,5,24,28,0,"n",0,0,0,"6+","See-through body; hardy and peaceful."],
+ ["Black neon tetra",0,4,23,27,0,"n",0,0,0,"6+","Hardier than the neon; a good beginner schooler."],
+ ["Green neon tetra",0,2.5,24,28,0,"s",0,0,0,"10+","Tiny, shy cousin of the neon for soft water."],
+ ["Penguin tetra",0,6,22,28,0,"n",0,1,0,"6+","Active, with a black hockey-stick stripe; may nip."],
+ ["Chili rasbora",0,2,24,28,0,"s",0,0,0,"10+","One of the smallest aquarium fish; ideal for nano tanks."],
+ ["Scissortail rasbora",0,9,23,26,0,"n",0,0,0,"6+","Fast, peaceful schooler that needs a long tank."],
+ ["Black molly",1,10,24,28,0,"h",0,0,0,"3+","All-black molly; needs warm, hard water."],
+ ["Balloon molly",1,8,24,28,0,"h",0,0,0,"3+","Round-bodied molly and a slower swimmer."],
+ ["Mosquitofish",1,6,15,30,1,"h",0,2,0,"Species tank","Very tough but nippy; harasses most tankmates."],
+ ["Odessa barb",2,6,20,26,0,"n",0,1,0,"6+","Males glow red; mostly peaceful in a good group."],
+ ["Gold barb",2,7,18,25,0,"n",0,1,0,"6+","Hardy, active barb that can nip slow fish."],
+ ["Denison barb",2,15,15,25,0,"n",0,0,0,"6+","Also called roseline shark; fast, big and needs a long tank."],
+ ["Giant danio",2,10,22,26,0,"n",3,0,0,"6+","Very fast; can outcompete and eat tiny fish."],
+ ["Pearl danio",2,6,20,25,0,"n",0,1,0,"6+","Shimmering danio that handles cooler water."],
+ ["Golden zebra danio",2,5,18,26,0,"n",0,1,0,"6+","Gold form of the zebra danio; same care."],
+ ["Sparkling gourami",3,4,24,28,0,"s",0,0,0,"3+","Tiny gourami that 'croaks'; best with small, calm fish.",{lab:1}],
+ ["Kissing gourami",3,25,22,28,1,"n",4,0,0,"1","Grows big and pushy; its 'kisses' are really sparring.",{lab:1}],
+ ["Betta (female)",3,5.5,24,28,1,"n",2.6,0,0,"1, or sorority of 5+","Shorter fins and calmer than males, but still territorial.",{lab:1}],
+ ["Apistogramma",4,7,24,29,0,"s",2.6,0,0,"1 male, 2–3 females","Colourful dwarf cichlid (cockatoo apisto) that guards a cave.",{cave:1}],
+ ["Firemouth cichlid",4,15,24,28,1,"n",3.5,0,0,"1 pair","Flares its red throat; fine with fish its own size.",{cave:1}],
+ ["Electric yellow lab",4,10,24,28,1,"h",3,0,0,"Group of 5+","The mildest mbuna, but still needs a Malawi set-up."],
+ ["Peacock cichlid",4,15,24,28,1,"h",4,0,0,"1 male, several females","Malawi cichlid; calmer than mbuna but needs hard water."],
+ ["Frontosa",4,33,24,27,1,"h",8,0,0,"Group in a big tank","Slow, huge Lake Tanganyika cichlid that eats small fish at night."],
+ ["Flowerhorn",4,35,26,30,2,"n",12,0,0,"1","Man-made hybrid and very aggressive. Best kept alone."],
+ ["Blood parrot",4,20,24,28,1,"n",3,0,0,"1–3","Hybrid with a beak-like mouth; fairly peaceful for its size."],
+ ["Texas cichlid",4,30,20,28,2,"n",10,0,0,"1","Large, aggressive cichlid for big tanks."],
+ ["Green terror",4,25,22,28,2,"n",8,0,0,"1","Beautiful but aggressive South American cichlid."],
+ ["Panda cory",5,5,20,25,0,"n",0,0,0,"6+","Black-and-white cory that likes slightly cooler water.",{bottom:1}],
+ ["Pygmy cory",5,2.5,22,26,0,"n",0,0,0,"8+","Tiny cory that swims midwater in groups.",{bottom:1}],
+ ["Zebra pleco",5,8,26,31,0,"s",0,0,0,"1+","Costly striped pleco that eats meaty foods and likes it hot.",{bottom:1}],
+ ["Rubber-lip pleco",5,15,22,28,0,"n",0,0,0,"1","Stays smaller than most plecos; a good algae eater.",{bottom:1}],
+ ["Upside-down catfish",5,10,22,27,0,"s",2,0,0,"3+","Swims belly-up; peaceful and active at night."],
+ ["Banjo catfish",5,15,22,27,0,"n",0,0,0,"1+","Buries itself in sand by day; very peaceful.",{bottom:1}],
+ ["Yoyo loach",5,11,24,28,1,"n",0,0,0,"5+","Playful snail-eating loach; can squabble.",{bottom:1,snail:1}],
+ ["Dojo loach",5,25,10,25,0,"n",3,0,0,"3+","Coldwater-friendly 'weather loach'; grows long.",{bottom:1}],
+ ["Red-tail shark",6,12,22,27,1,"n",0,0,0,"1","Territorial; chases other bottom fish and sharks.",{bottom:1,terr:1}],
+ ["Flying fox",6,15,24,27,1,"n",0,0,0,"1","Eats algae when young but gets territorial with age.",{bottom:1,terr:1}],
+ ["Dwarf neon rainbowfish",7,6,24,28,0,"n",0,0,0,"6+","Small, blue-shimmering rainbowfish; very active."],
+ ["African butterfly fish",7,10,25,30,1,"s",3,0,0,"1","Surface hunter that eats anything small enough."],
+ ["Arowana",7,90,24,30,2,"n",20,0,0,"1","Huge predator for very large tanks; a strong jumper."],
+ ["Bichir",7,30,24,28,1,"n",5,0,0,"1+","Prehistoric-looking hunter; eats fish that fit in its mouth.",{bottom:1}],
+ ["Ropefish",7,40,22,28,0,"n",4,0,0,"2+","Eel-like and peaceful, but eats small fish and shrimp.",{bottom:1}],
+ ["Elephantnose fish",7,23,23,28,0,"s",0,0,0,"1","Shy, clever fish that finds worms with its 'trunk'.",{bottom:1}],
+ ["Archerfish",7,25,25,30,1,"h",3.5,0,0,"3+","Spits water at insects; adults prefer brackish water."],
+ ["Figure-8 puffer",7,8,24,28,1,"h",3,2,0,"Species tank","Nippy brackish-water puffer; best kept alone.",{snail:1,puffer:1}],
+ ["Siamese tigerfish",7,40,24,30,1,"n",10,0,0,"1","Big predator that eats any small fish."],
+ ["Common goldfish",8,30,10,24,0,"n",4,0,0,"2+ (pond best)","Single-tailed goldfish, including comets. Grows large; best in ponds.",{gf:1}],
+ ["Koi",8,70,10,25,0,"n",6,0,0,"Pond","Pond fish; far too big for aquariums.",{gf:1}],
+ ["Rosy red minnow",8,6,10,25,0,"n",0,0,0,"6+","Hardy coldwater minnow, often sold as a feeder fish."],
+ ["Ghost shrimp",9,4,18,28,0,"n",0,0,0,"5+","Cheap, see-through scavenger.",{inv:1}],
+ ["Blue velvet shrimp",9,2.5,18,28,0,"n",0,0,0,"10+","Blue colour form of the cherry shrimp; same care.",{inv:1}],
+ ["Crystal red shrimp",9,2.5,18,24,0,"s",0,0,0,"10+","Delicate shrimp that needs soft, very stable water.",{inv:1}],
+ ["Bamboo shrimp",9,8,22,28,0,"n",0,0,0,"1+","Filter-feeds with fan-like hands; needs some current.",{inv:1}],
+ ["Ramshorn snail",9,2.5,18,28,0,"n",0,0,0,"Any","Breeds readily; a useful clean-up crew.",{inv:1,snailInv:1}],
+ ["Assassin snail",9,2.5,22,28,0,"n",0,0,0,"1+","Hunts and eats other snails, but leaves fish alone.",{inv:1,snail:1,snailInv:1}],
+ ["Malaysian trumpet snail",9,2.5,18,30,0,"n",0,0,0,"Any","Burrows and stirs the sand; breeds quickly.",{inv:1,snailInv:1}],
+ ["Dwarf crayfish (CPO)",9,4,20,28,0,"n",2.5,0,0,"1 per 40 L","Tiny orange crayfish; may grab sleeping bottom fish or shrimp.",{inv:1}]
+].map(a=>({name:a[0],cat:a[1],size:a[2],tmin:a[3],tmax:a[4],temp:a[5],water:a[6],eats:a[7],nip:a[8],longFin:a[9],group:a[10],note:a[11],fl:a[12]||{}})).sort((a,b)=>a.cat-b.cat);
 
 const idx=n=>F.findIndex(f=>f.name===n);
 const O=[
@@ -217,6 +283,23 @@ const O=[
  ["Kribensis","German blue ram",1,"Both claim caves when breeding; give each its own territory."],
  ["Kribensis","Bolivian ram",1,"Both claim caves when breeding; give each its own territory."],
  ["German blue ram","Bolivian ram",1,"Dwarf cichlids may squabble over territory."],
+ ["Betta (male)","Betta (female)",2,"A male will chase and attack a female outside a short breeding set-up."],
+ ["Betta (female)","Guppy",1,"Females are calmer than males but may still nip guppy tails."],
+ ["Betta (female)","Dwarf gourami",1,"Both are territorial labyrinth fish; give plenty of space."],
+ ["African cichlid (mbuna)","Electric yellow lab",0,"Both are Malawi rock cichlids; mix them in an overstocked Malawi tank."],
+ ["African cichlid (mbuna)","Peacock cichlid",1,"Often mixed, but mbuna can bully the calmer peacocks."],
+ ["Electric yellow lab","Peacock cichlid",0,"A common Malawi pairing; same hard, alkaline water."],
+ ["Fancy goldfish","Common goldfish",1,"Single-tail goldfish are faster and outcompete fancies for food."],
+ ["Fancy goldfish","Rosy red minnow",1,"Often kept together in cool tanks, but goldfish may eat small minnows."],
+ ["Common goldfish","Rosy red minnow",1,"Share the same cool water, but big goldfish may eat minnows."],
+ ["Fancy goldfish","Dojo loach",1,"One of the few bottom dwellers that suits goldfish; needs a big tank."],
+ ["Common goldfish","Dojo loach",1,"Both suit cool water; needs a big tank or pond."],
+ ["Koi","Common goldfish",0,"Classic pond companions."],
+ ["Assassin snail","Nerite snail",1,"Assassins usually leave big nerites alone, but may attack them."],
+ ["Assassin snail","Mystery snail",1,"Adult mystery snails are often too big, but babies get eaten."],
+ ["Oscar","Arowana",1,"Sometimes kept together in very large tanks; watch for bullying."],
+ ["Arowana","Common pleco",1,"A large pleco can hold its own in a huge tank."],
+ ["Bichir","Common pleco",0,"Both are peaceful toward fish too big to eat."],
  ["Betta (male)","Mystery snail",1,"Some bettas nip at snail antennae; most leave them alone."],
  ["Tiger barb","Mystery snail",1,"Tiger barbs may pick at a mystery snail's antennae."],
  ["Pea puffer","Mystery snail",1,"Adults are too big for a pea puffer, but it will harass them and eat any babies."],
@@ -230,7 +313,7 @@ function rate(i,j){
   const a=F[i],b=F[j]; let lvl=0; const why=[];
   const bump=(l,r)=>{if(l>lvl)lvl=l;why.push(r)};
   const lc=s=>s.toLowerCase();
-  if(a.name==="Fancy goldfish"||b.name==="Fancy goldfish") bump(2,"Goldfish are coldwater fish with heavy waste; keep them with other goldfish.");
+  if(!!a.fl.gf!==!!b.fl.gf) bump(2,"Goldfish and koi are coldwater fish with heavy waste; keep them with their own kind.");
   const overlap=Math.min(a.tmax,b.tmax)-Math.max(a.tmin,b.tmin);
   if(overlap<0) bump(2,`No shared temperature range (${a.tmin}–${a.tmax}°C vs ${b.tmin}–${b.tmax}°C).`);
   else if(overlap<2) bump(1,`Only a narrow shared temperature range (${Math.max(a.tmin,b.tmin)}–${Math.min(a.tmax,b.tmax)}°C).`);
@@ -262,6 +345,65 @@ const sym=["✓","!","✕"],cls=["g","w","b"];
 
 // ---- Illustrations (original, drawn in SVG) ----
 const ART={
+ "Lemon tetra":{s:"mid",c:"#f1e59a",b:"#f8f2cc",t:"fork",f:"#f3d84a",af:"#111"},
+ "Bleeding heart tetra":{s:"deep",c:"#e9b7b0",b:"#f5dad5",t:"fork",f:"#e9c3bd",df:"#1a1a1a",p:[["dot","#d22a3a",.6,.5,.07]]},
+ "X-ray tetra":{s:"mid",c:"#e6e2c9",b:"#f2efdf",t:"fork",f:"#e8dc8a",op:.8,p:[["bars","#1d1d1d",1,.4,.4,.08]]},
+ "Black neon tetra":{s:"slim",c:"#4a4a4a",b:"#7a7a7a",t:"fork",f:"#6a6a6a",p:[["band","#d8f0f0",.35,.45,0,.95],["band","#141414",.47,.62,0,.95]]},
+ "Green neon tetra":{s:"slim",c:"#6f7f6a",b:"#e8eef0",t:"fork",f:"#dfe8e8",p:[["band","#2ad9b0",.25,.5,0,1],["band","#e03a3a",.55,.8,0,.25]]},
+ "Penguin tetra":{s:"mid",c:"#e6dcc6",b:"#f2eee2",t:"fork",f:"#e6dcc6",p:[["band","#141414",.45,.55,.1,1],["poly","#141414",[[0,.5],[.1,.5],[0,.95]]]]},
+ "Chili rasbora":{s:"slim",c:"#e83a2a",b:"#f2714f",t:"fork",f:"#e8472f",p:[["band","#5a0c0c",.45,.55,.05,.9]]},
+ "Scissortail rasbora":{s:"slim",c:"#d9dcd6",b:"#f0f1ee",t:"fork",f:"#e4e6e2",tstr:["#e4e6e2","#151515"],p:[["band","#5a5a5a",.48,.52,0,.9]]},
+ "Black molly":{s:"mid",c:"#1f1f1f",b:"#333",t:"round",f:"#272727"},
+ "Balloon molly":{s:"puffer",c:"#ececec",b:"#fff",t:"round",f:"#e4e4e4"},
+ "Mosquitofish":{s:"slim",c:"#9a9a7a",b:"#d8d6c2",t:"round",f:"#a8a88a"},
+ "Odessa barb":{s:"mid",c:"#9aa08a",b:"#d8d2c0",t:"fork",f:"#1d1d1d",p:[["band","#e2312a",.45,.7,0,1],["dot","#1d1d1d",.2,.45,.05]]},
+ "Gold barb":{s:"mid",c:"#e9c54a",b:"#f6e19a",t:"fork",f:"#e8b04a",p:[["spots","#2a2a2a",6,.02]]},
+ "Denison barb":{s:"shark",c:"#d8dcd6",b:"#f2f3f0",t:"fork",f:"#dcdcd6",tstr:["#e8d44a","#1a1a1a"],p:[["band","#151515",.5,.6,0,1],["band","#e2312a",.38,.48,.4,1]]},
+ "Giant danio":{s:"slim",c:"#4b7fbf",b:"#e9d68a",t:"fork",f:"#e9cf7a",p:[["stripes","#f2df7a",3,.3,.7,.05]]},
+ "Pearl danio":{s:"slim",c:"#b9a6c9",b:"#e9dfee",t:"fork",f:"#e8a08a",p:[["band","#f08a4a",.5,.58,0,.6]]},
+ "Golden zebra danio":{s:"slim",c:"#f1d77a",b:"#f8ecc0",t:"fork",f:"#f1d77a",p:[["stripes","#e8b03a",4,.22,.82,.07]]},
+ "Sparkling gourami":{s:"deep",c:"#9a8a6a",b:"#d8cdb0",t:"round",f:"#6a9ad0",thr:1,p:[["spots","#5ac8f0",12,.025],["band","#4a3a2a",.45,.55,0,.9]]},
+ "Kissing gourami":{s:"deep",c:"#f2c8b8",b:"#fbe8e0",t:"round",f:"#f2c8b8",thr:1},
+ "Betta (female)":{s:"mid",c:"#c8283a",b:"#e05a6a",t:"round",f:"#c8283a",p:[["bars","#7a1020",3,.2,.6,.04]]},
+ "Apistogramma":{s:"mid",c:"#e8c24a",b:"#f5e0a0",t:"round",f:"#e8502a",df:"#e8502a",bigDorsal:1,p:[["band","#2a2a2a",.48,.56,0,1]]},
+ "Firemouth cichlid":{s:"deep",c:"#8a9a9a",b:"#e8502a",t:"round",f:"#6a8a9a",p:[["band","#e8502a",.6,1,0,1],["dot","#1a1a1a",.45,.45,.05]]},
+ "Electric yellow lab":{s:"mid",c:"#f5d82a",b:"#faea7a",t:"round",f:"#f5d82a",df:"#151515",af:"#151515"},
+ "Peacock cichlid":{s:"mid",c:"#2f6fd8",b:"#f0a03a",t:"round",f:"#2f6fd8",p:[["band","#f0a03a",.45,1,.2,.9]]},
+ "Frontosa":{s:"deep",c:"#e8ecf0",b:"#f5f7f8",t:"round",f:"#3a6ac0",p:[["bars","#1a2030",6,.05,.85,.07]]},
+ "Flowerhorn":{s:"deep",c:"#e8502a",b:"#f07a4a",t:"round",f:"#c03a2a",p:[["spots","#7ac8f0",18,.025],["dot","#c8402a",.95,.05,.12]]},
+ "Blood parrot":{s:"disc",c:"#f07a2a",b:"#f5a05a",t:"round",f:"#f07a2a"},
+ "Texas cichlid":{s:"deep",c:"#5a6a5a",b:"#8a9a8a",t:"round",f:"#4a5a4a",p:[["spots","#a8e8f8",30,.02]]},
+ "Green terror":{s:"deep",c:"#3a8a7a",b:"#6ac0a8",t:"round",f:"#3a8a7a",fe:"#e8502a",p:[["spots","#7ae8f8",20,.025]]},
+ "Panda cory":{s:"cat",c:"#efe5d0",b:"#faf6ec",t:"fork",f:"#efe5d0",barb:1,p:[["band","#151515",0,.6,.8,.95],["band","#151515",0,.5,.3,.45],["band","#151515",.2,.8,0,.08]]},
+ "Pygmy cory":{s:"cat",c:"#cfcfc6",b:"#eeeee8",t:"fork",f:"#d8d8d0",barb:1,p:[["band","#2a2a2a",.45,.55,0,1]]},
+ "Zebra pleco":{s:"pleco",c:"#f0f0ee",b:"#ffffff",t:"round",f:"#f0f0ee",barb:1,p:[["bars","#141414",6,.05,.95,.07]]},
+ "Rubber-lip pleco":{s:"pleco",c:"#8a8268",b:"#b0a88a",t:"round",f:"#8a8268",barb:1,p:[["spots","#4a4433",20,.025]]},
+ "Upside-down catfish":{s:"cat",c:"#b8a888",b:"#4a3a2a",t:"fork",f:"#b8a888",barb:2,p:[["spots","#3a2e22",18,.035]]},
+ "Banjo catfish":{s:"cat",c:"#6a5440",b:"#8a7458",t:"round",f:"#6a5440",barb:1,p:[["spots","#3a2e22",10,.04]]},
+ "Yoyo loach":{s:"mid",c:"#e5e1d6",b:"#f4f2ec",t:"fork",f:"#e5e1d6",barb:1,p:[["bars","#2a2a2a",5,.08,.9,.05]]},
+ "Dojo loach":{s:"eel",c:"#a89a74",b:"#d6cca8",t:"round",f:"#a89a74",barb:2,p:[["spots","#5a4e34",14,.02]]},
+ "Red-tail shark":{s:"shark",c:"#151515",b:"#252525",t:"fork",tc:"#e0392a",f:"#202020"},
+ "Flying fox":{s:"slim",c:"#c8b48a",b:"#ece0c6",t:"fork",f:"#d8c49a",fe:"#e0392a",p:[["band","#1a1a1a",.42,.55,0,1]]},
+ "Dwarf neon rainbowfish":{s:"deep",c:"#7aa8e0",b:"#c8dcf2",t:"fork",f:"#e0392a"},
+ "African butterfly fish":{s:"slim",c:"#8a7a5a",b:"#c0b08a",t:"round",f:"#8a7a5a",bigAnal:1,p:[["spots","#3a3226",14,.03]]},
+ "Arowana":{s:"eel",c:"#d0d6dc",b:"#eef2f4",t:"round",f:"#c8ced4",barb:1,p:[["spots","#a8b0b8",30,.02]]},
+ "Bichir":{s:"eel",c:"#8a8a7a",b:"#c8c6b0",t:"round",f:"#8a8a7a"},
+ "Ropefish":{s:"eel",c:"#9a8a4a",b:"#e0c878",t:"round",f:"#9a8a4a"},
+ "Elephantnose fish":{s:"mid",c:"#4a4040",b:"#6a5c58",t:"fork",f:"#4a4040",p:[["bars","#d8d0c8",2,.55,.68,.03]]},
+ "Archerfish":{s:"deep",c:"#d8dcd0",b:"#f2f3ee",t:"round",f:"#c8ccc0",p:[["bars","#1a1a1a",4,.15,.85,.08]]},
+ "Figure-8 puffer":{s:"puffer",c:"#4a5a3a",b:"#f2ecc0",t:"round",f:"#6a7a4a",p:[["spots","#e8e09a",12,.04]]},
+ "Siamese tigerfish":{s:"deep",c:"#e0c89a",b:"#f2e8d0",t:"round",f:"#d0b88a",p:[["bars","#1a1a1a",5,.08,.9,.07]]},
+ "Common goldfish":{s:"mid",c:"#f28c28",b:"#f7b25e",t:"fork",f:"#f5a14a"},
+ "Koi":{s:"mid",c:"#f4f2ee",b:"#ffffff",t:"fork",f:"#f4f2ee",barb:1,p:[["spots","#e0392a",5,.08],["spots","#1a1a1a",3,.04]]},
+ "Rosy red minnow":{s:"slim",c:"#f0956a",b:"#f8c8a8",t:"fork",f:"#f0956a"},
+ "Ghost shrimp":{s:"shrimp",c:"#d8e4e0",op:.6},
+ "Blue velvet shrimp":{s:"shrimp",c:"#1f5ad0"},
+ "Crystal red shrimp":{s:"shrimp",c:"#f4f2ee",dots:"#d0262c"},
+ "Bamboo shrimp":{s:"shrimp",c:"#8a6a44"},
+ "Ramshorn snail":{s:"snail",c:"#a04a3a",band:"#5a2418",foot:"#c06a5a"},
+ "Assassin snail":{s:"snail",c:"#e8c84a",band:"#3a2a1a",foot:"#8a8a7a"},
+ "Malaysian trumpet snail":{s:"snail",c:"#8a7a5a",band:"#4a3a2a",foot:"#a89a7a"},
+ "Dwarf crayfish (CPO)":{s:"shrimp",c:"#f07a1a"},
  "Neon tetra":{s:"slim",c:"#6f7f6a",b:"#e8eef0",t:"fork",f:"#dfe8e8",p:[["band","#22c3f2",.3,.47,.12,1],["band","#e03a3a",.5,.86,0,.58]]},
  "Cardinal tetra":{s:"slim",c:"#6f7f6a",b:"#e8eef0",t:"fork",f:"#dfe8e8",p:[["band","#22c3f2",.3,.47,.12,1],["band","#e03a3a",.5,.88,0,.95]]},
  "Ember tetra":{s:"slim",c:"#f27a2b",b:"#f8b27a",t:"fork",f:"#f59a55"},
@@ -402,6 +544,65 @@ function snailSVG(a,lab){
 }
 // ---- Extra facts: origin, min tank (litres), pH, lifespan (yrs), diet, care level, swimming zone ----
 const INFO={
+ "Lemon tetra":["Amazon basin, Brazil",60,"5.5–8","5–8","Omnivore","Easy","Middle"],
+ "Bleeding heart tetra":["Upper Amazon, Peru & Colombia",75,"6–7.5","3–5","Omnivore","Easy","Middle"],
+ "X-ray tetra":["Amazon & Orinoco, South America",40,"6–8","4–5","Omnivore","Easy","Middle"],
+ "Black neon tetra":["Paraguay basin, Brazil",40,"5.5–7.5","5","Omnivore","Easy","Middle"],
+ "Green neon tetra":["Upper Orinoco & Rio Negro",40,"4–6.5","2–3","Omnivore","Moderate","Middle"],
+ "Penguin tetra":["Amazon basin, Brazil",60,"6–7.5","5","Omnivore","Easy","Middle"],
+ "Chili rasbora":["Borneo, Indonesia",20,"4–7","4–8","Omnivore (tiny foods)","Moderate","Middle"],
+ "Scissortail rasbora":["Borneo, Sumatra & Malaysia",120,"6–7.5","5–6","Omnivore","Easy","Middle"],
+ "Black molly":["Mexico & Central America (bred form)",80,"7.5–8.5","3–5","Omnivore, grazes algae","Easy","Top"],
+ "Balloon molly":["Bred form of the sailfin molly",80,"7.5–8.5","3–5","Omnivore","Easy","Top"],
+ "Mosquitofish":["Southeastern USA",40,"6–8","2–3","Omnivore","Easy","Top"],
+ "Odessa barb":["Myanmar",80,"6–7.5","3–5","Omnivore","Easy","Middle"],
+ "Gold barb":["Southern China & Vietnam",80,"6–8","5–7","Omnivore","Easy","Middle"],
+ "Denison barb":["Kerala & Karnataka, India",200,"6.5–7.8","5–8","Omnivore","Moderate","Middle"],
+ "Giant danio":["India, Nepal & Sri Lanka",150,"6–8","5–7","Omnivore","Easy","Top"],
+ "Pearl danio":["Southeast Asia",60,"6–8","5","Omnivore","Easy","Top"],
+ "Golden zebra danio":["Bred form of the zebra danio",40,"6.5–8","3–5","Omnivore","Easy","Top"],
+ "Sparkling gourami":["Southeast Asia",20,"6–7","4–5","Omnivore (tiny foods)","Moderate","Top"],
+ "Kissing gourami":["Thailand & Indonesia",200,"6–8","10+","Omnivore","Easy","Middle"],
+ "Betta (female)":["Thailand & Cambodia",20,"6–7.5","3–5","Carnivore","Easy","Top"],
+ "Apistogramma":["Peru & Bolivia",60,"5–7","5","Carnivore","Moderate","Bottom"],
+ "Firemouth cichlid":["Mexico & Central America",120,"6.5–8","10","Omnivore","Easy","Middle"],
+ "Electric yellow lab":["Lake Malawi, East Africa",150,"7.5–8.5","6–10","Omnivore","Easy","Among rocks"],
+ "Peacock cichlid":["Lake Malawi, East Africa",200,"7.5–8.5","6–10","Omnivore","Moderate","Middle"],
+ "Frontosa":["Lake Tanganyika, East Africa",500,"7.8–9","15–25","Carnivore","Moderate","Middle"],
+ "Flowerhorn":["Man-made hybrid (Malaysia)",300,"7–8","10–12","Carnivore","Moderate","Middle"],
+ "Blood parrot":["Man-made hybrid (Taiwan)",200,"6.5–7.5","10–15","Omnivore","Easy","Middle"],
+ "Texas cichlid":["Texas, USA & northern Mexico",300,"6.5–8","10","Omnivore","Moderate","Middle"],
+ "Green terror":["Ecuador & Peru",300,"6.5–8","7–10","Carnivore","Moderate","Middle"],
+ "Panda cory":["Peru",60,"6–7.5","10","Omnivore","Easy","Bottom"],
+ "Pygmy cory":["Madeira River, Brazil",40,"6–7.5","3","Omnivore","Easy","Middle & bottom"],
+ "Zebra pleco":["Xingu River, Brazil",80,"6–7.5","10–15","Carnivore","Hard","Bottom"],
+ "Rubber-lip pleco":["Colombia & Venezuela",110,"6.5–7.8","10","Herbivore","Easy","Bottom"],
+ "Upside-down catfish":["Congo basin, Central Africa",110,"6–7.5","10–15","Omnivore","Easy","All levels"],
+ "Banjo catfish":["Amazon basin, South America",110,"6–7.5","8–12","Carnivore","Easy","Bottom"],
+ "Yoyo loach":["India & Nepal",120,"6–7.5","10+","Omnivore, eats snails","Easy","Bottom"],
+ "Dojo loach":["East Asia",200,"6.5–8","10","Omnivore","Easy","Bottom"],
+ "Red-tail shark":["Thailand",200,"6.5–7.5","5–8","Omnivore","Moderate","Bottom"],
+ "Flying fox":["Southeast Asia",200,"6–8","8–10","Omnivore, eats algae","Moderate","Bottom"],
+ "Dwarf neon rainbowfish":["West Papua, Indonesia",80,"6.5–8","4–5","Omnivore","Easy","Middle"],
+ "African butterfly fish":["West & Central Africa",80,"6–7","5","Carnivore (insects)","Moderate","Top"],
+ "Arowana":["Amazon basin, South America",1000,"6–7","10–20","Carnivore","Hard","Top"],
+ "Bichir":["Africa (Senegal & Nile)",300,"6.5–8","15+","Carnivore","Moderate","Bottom"],
+ "Ropefish":["West Africa",300,"6.5–8","15+","Carnivore","Moderate","Bottom"],
+ "Elephantnose fish":["Central & West Africa",200,"6–7.5","6–10","Carnivore (worms)","Hard","Bottom"],
+ "Archerfish":["Southeast Asia & Australia",300,"7–8","5–10","Carnivore (insects)","Moderate","Top"],
+ "Figure-8 puffer":["Southeast Asia",60,"7.5–8.5","10–15","Carnivore (snails, worms)","Moderate","All levels"],
+ "Siamese tigerfish":["Thailand & Cambodia",500,"6.5–7.5","15+","Carnivore","Hard","Middle"],
+ "Common goldfish":["China (bred from wild carp)",300,"7–8","10–20","Omnivore","Easy","All levels"],
+ "Koi":["Japan (bred from carp)",4000,"7–8.5","25+","Omnivore","Moderate","All levels"],
+ "Rosy red minnow":["North America (bred form)",40,"6.5–8","2–4","Omnivore","Easy","Middle"],
+ "Ghost shrimp":["Southeastern USA",20,"7–8","1","Scavenger","Easy","Bottom"],
+ "Blue velvet shrimp":["Taiwan (bred form)",20,"6.5–8","1–2","Scavenger","Easy","Bottom"],
+ "Crystal red shrimp":["Japan (bred form)",20,"5.8–6.8","1–2","Scavenger","Hard","Bottom"],
+ "Bamboo shrimp":["Southeast Asia",40,"6.5–7.5","2","Filter feeder","Moderate","Bottom & decor"],
+ "Ramshorn snail":["North America",10,"7–8","1","Scavenger","Easy","Bottom & glass"],
+ "Assassin snail":["Southeast Asia",20,"7–8","2","Carnivore (snails)","Easy","Bottom"],
+ "Malaysian trumpet snail":["Africa & Asia",10,"7–8","1","Scavenger","Easy","In the sand"],
+ "Dwarf crayfish (CPO)":["Lake Pátzcuaro, Mexico",40,"7–8","1–2","Scavenger","Easy","Bottom"],
  "Neon tetra":["Amazon basin, South America",40,"5.5–7.5","5–8","Omnivore","Easy","Middle"],
  "Cardinal tetra":["Rio Negro & Orinoco, South America",60,"4.5–7","4–5","Omnivore","Moderate","Middle"],
  "Ember tetra":["Araguaia River, Brazil",30,"5.5–7","2–4","Omnivore","Easy","Middle"],
@@ -461,7 +662,7 @@ const INFO={
  "Mystery snail":["South America",20,"7–8","1","Scavenger","Easy","Bottom"]
 };
 // ---- Photos from Wikipedia (load where the page is allowed to reach Wikipedia; otherwise the illustration stays) ----
-const WIKI={"Neon tetra":"Neon_tetra","Cardinal tetra":"Cardinal_tetra","Ember tetra":"Hyphessobrycon_amandae","Rummy-nose tetra":"Rummy-nose_tetra","Glowlight tetra":"Glowlight_tetra","Black skirt tetra":"Black_tetra","Serpae tetra":"Serpae_tetra","Congo tetra":"Congo_tetra","Silver dollar":"Metynnis_argenteus","Harlequin rasbora":"Harlequin_rasbora","Guppy":"Guppy","Endler's livebearer":"Poecilia_wingei","Platy":"Southern_platyfish","Molly":"Poecilia_sphenops","Swordtail":"Green_swordtail","Zebra danio":"Zebrafish","Celestial pearl danio":"Celestial_pearl_danio","Cherry barb":"Cherry_barb","Rosy barb":"Rosy_barb","Tiger barb":"Tiger_barb","Betta (male)":"Siamese_fighting_fish","Dwarf gourami":"Dwarf_gourami","Honey gourami":"Honey_gourami","Pearl gourami":"Pearl_gourami","Three-spot gourami":"Three_spot_gourami","Paradise fish":"Paradise_fish","Angelfish":"Pterophyllum_scalare","Discus":"Symphysodon","German blue ram":"Mikrogeophagus_ramirezi","Bolivian ram":"Mikrogeophagus_altispinosus","Kribensis":"Pelvicachromis_pulcher","Severum":"Heros_efasciatus","Convict cichlid":"Convict_cichlid","Jack Dempsey":"Jack_Dempsey_(fish)","Oscar":"Oscar_(fish)","African cichlid (mbuna)":"Mbuna","Corydoras":"Corydoras","Bristlenose pleco":"Ancistrus","Common pleco":"Hypostomus_plecostomus","Pictus catfish":"Pimelodus_pictus","Glass catfish":"Kryptopterus_vitreolus","Kuhli loach":"Pangio_semicincta","Clown loach":"Clown_loach","Hillstream loach":"Sewellia_lineolata","Otocinclus":"Otocinclus","Siamese algae eater":"Crossocheilus_oblongus","Chinese algae eater":"Chinese_algae_eater","Rainbow shark":"Rainbow_shark","Bala shark":"Bala_shark","Boesemani rainbowfish":"Boeseman's_rainbowfish","Pea puffer":"Carinotetraodon_travancoricus","Fancy goldfish":"Goldfish","White cloud minnow":"Tanichthys_albonubes","Cherry shrimp":"Neocaridina_davidi","Amano shrimp":"Caridina_multidentata","Nerite snail":"Neritina_natalensis","Mystery snail":"Pomacea_diffusa"};
+const WIKI={"Lemon tetra":"Lemon_tetra","Bleeding heart tetra":"Hyphessobrycon_erythrostigma","X-ray tetra":"X-ray_tetra","Black neon tetra":"Black_neon_tetra","Green neon tetra":"Paracheirodon_simulans","Penguin tetra":"Thayeria_boehlkei","Chili rasbora":"Boraras_brigittae","Scissortail rasbora":"Rasbora_trilineata","Black molly":"Poecilia_sphenops","Balloon molly":"Poecilia_latipinna","Mosquitofish":"Mosquitofish","Odessa barb":"Pethia_padamya","Gold barb":"Barbodes_semifasciolatus","Denison barb":"Sahyadria_denisonii","Giant danio":"Devario_aequipinnatus","Pearl danio":"Danio_albolineatus","Golden zebra danio":"Zebrafish","Sparkling gourami":"Trichopsis_pumila","Kissing gourami":"Kissing_gourami","Betta (female)":"Siamese_fighting_fish","Apistogramma":"Apistogramma_cacatuoides","Firemouth cichlid":"Firemouth_cichlid","Electric yellow lab":"Labidochromis_caeruleus","Peacock cichlid":"Aulonocara","Frontosa":"Cyphotilapia_frontosa","Flowerhorn":"Flowerhorn_cichlid","Blood parrot":"Blood_parrot_cichlid","Texas cichlid":"Texas_cichlid","Green terror":"Green_terror","Panda cory":"Corydoras_panda","Pygmy cory":"Corydoras_pygmaeus","Zebra pleco":"Hypancistrus_zebra","Rubber-lip pleco":"Chaetostoma","Upside-down catfish":"Synodontis_nigriventris","Banjo catfish":"Banjo_catfish","Yoyo loach":"Botia_almorhae","Dojo loach":"Misgurnus_anguillicaudatus","Red-tail shark":"Red-tailed_black_shark","Flying fox":"Epalzeorhynchos_kalopterus","Dwarf neon rainbowfish":"Melanotaenia_praecox","African butterfly fish":"Freshwater_butterflyfish","Arowana":"Osteoglossum_bicirrhosum","Bichir":"Polypterus_senegalus","Ropefish":"Reedfish","Elephantnose fish":"Gnathonemus_petersii","Archerfish":"Archerfish","Figure-8 puffer":"Dichotomyctere_biocellatus","Siamese tigerfish":"Datnioides","Common goldfish":"Common_goldfish","Koi":"Koi","Rosy red minnow":"Fathead_minnow","Ghost shrimp":"Palaemonetes_paludosus","Blue velvet shrimp":"Neocaridina_davidi","Crystal red shrimp":"Crystal_red_shrimp","Bamboo shrimp":"Atyopsis_moluccensis","Ramshorn snail":"Planorbella_duryi","Assassin snail":"Clea_helena","Malaysian trumpet snail":"Melanoides_tuberculata","Dwarf crayfish (CPO)":"Cambarellus_patzcuarensis","Neon tetra":"Neon_tetra","Cardinal tetra":"Cardinal_tetra","Ember tetra":"Hyphessobrycon_amandae","Rummy-nose tetra":"Rummy-nose_tetra","Glowlight tetra":"Glowlight_tetra","Black skirt tetra":"Black_tetra","Serpae tetra":"Serpae_tetra","Congo tetra":"Congo_tetra","Silver dollar":"Metynnis_argenteus","Harlequin rasbora":"Harlequin_rasbora","Guppy":"Guppy","Endler's livebearer":"Poecilia_wingei","Platy":"Southern_platyfish","Molly":"Poecilia_sphenops","Swordtail":"Green_swordtail","Zebra danio":"Zebrafish","Celestial pearl danio":"Celestial_pearl_danio","Cherry barb":"Cherry_barb","Rosy barb":"Rosy_barb","Tiger barb":"Tiger_barb","Betta (male)":"Siamese_fighting_fish","Dwarf gourami":"Dwarf_gourami","Honey gourami":"Honey_gourami","Pearl gourami":"Pearl_gourami","Three-spot gourami":"Three_spot_gourami","Paradise fish":"Paradise_fish","Angelfish":"Pterophyllum_scalare","Discus":"Symphysodon","German blue ram":"Mikrogeophagus_ramirezi","Bolivian ram":"Mikrogeophagus_altispinosus","Kribensis":"Pelvicachromis_pulcher","Severum":"Heros_efasciatus","Convict cichlid":"Convict_cichlid","Jack Dempsey":"Jack_Dempsey_(fish)","Oscar":"Oscar_(fish)","African cichlid (mbuna)":"Mbuna","Corydoras":"Corydoras","Bristlenose pleco":"Ancistrus","Common pleco":"Hypostomus_plecostomus","Pictus catfish":"Pimelodus_pictus","Glass catfish":"Kryptopterus_vitreolus","Kuhli loach":"Pangio_semicincta","Clown loach":"Clown_loach","Hillstream loach":"Sewellia_lineolata","Otocinclus":"Otocinclus","Siamese algae eater":"Crossocheilus_oblongus","Chinese algae eater":"Chinese_algae_eater","Rainbow shark":"Rainbow_shark","Bala shark":"Bala_shark","Boesemani rainbowfish":"Boeseman's_rainbowfish","Pea puffer":"Carinotetraodon_travancoricus","Fancy goldfish":"Goldfish","White cloud minnow":"Tanichthys_albonubes","Cherry shrimp":"Neocaridina_davidi","Amano shrimp":"Caridina_multidentata","Nerite snail":"Neritina_natalensis","Mystery snail":"Pomacea_diffusa"};
 const photoCache={};
 async function loadPhoto(i){
   const name=F[i].name,title=WIKI[name];if(!title)return;
@@ -488,19 +689,31 @@ async function loadPhoto(i){
 // Finder
 let sel=idx("Neon tetra");
 const chips=document.getElementById("chips"),q=document.getElementById("q");
+let activeCat=null;
+const catbar=document.getElementById("catbar");
 function drawChips(){
   const t=q.value.trim().toLowerCase();
+  if(activeCat===null)activeCat=F[sel].cat;
+  catbar.innerHTML="";catbar.hidden=!!t;
+  CATS.forEach((c,ci)=>{
+    const b=document.createElement("button");
+    b.className="cattab";b.setAttribute("aria-pressed",ci===activeCat);
+    b.innerHTML=`${c}<span>${F.filter(f=>f.cat===ci).length}</span>`;
+    b.onclick=()=>{activeCat=ci;drawChips()};
+    catbar.appendChild(b);
+  });
   chips.innerHTML="";
   CATS.forEach((c,ci)=>{
+    if(!t&&ci!==activeCat)return;
     const list=F.map((f,i)=>[f,i]).filter(([f])=>f.cat===ci&&(!t||f.name.toLowerCase().includes(t)));
     if(!list.length)return;
     const wrap=document.createElement("div");wrap.className="cat";
-    wrap.innerHTML=`<h3>${c}</h3>`;
+    if(t)wrap.innerHTML=`<h3>${c}</h3>`;
     const row=document.createElement("div");row.className="chiprow";
     list.forEach(([f,i])=>{
       const b=document.createElement("button");
       b.className="chip";b.textContent=f.name;b.setAttribute("aria-pressed",i===sel);
-      b.onclick=()=>{sel=i;drawChips();drawProfile()};
+      b.onclick=()=>{sel=i;activeCat=f.cat;drawChips();drawProfile()};
       row.appendChild(b);
     });
     wrap.appendChild(row);chips.appendChild(wrap);
